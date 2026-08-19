@@ -30,7 +30,7 @@
           <label>n（矩阵乘 N）
             <input type="number" id="n" value="1024" min="1" step="1" required>
           </label>
-          <label>数据类型 data_type
+          <label>量化类型 data_type
             <select id="data_type"></select>
           </label>
         </div>
@@ -64,15 +64,23 @@
 
     <!-- 注册表展示区：由 GET /api/meta 动态渲染，直观体现可扩展性 -->
     <section class="card" id="meta-card" hidden>
+      <!-- 原标题（按需恢复）：
       <h2>注册表一览（后端可用时来自 <code>GET /api/meta</code>，否则来自本地引擎 <code>static/engine.js</code>）</h2>
-      <h3>数据类型 data_type</h3>
+      -->
+      <h2>注册表一览</h2>
+      <h3>量化类型 data_type</h3>
       <ul id="datatypes-list" class="datatypes"></ul>
+      <!-- 硬件常量展示已隐藏（按需）；如需恢复，删除本注释块的外层注释即可
       <h3>硬件常量（<code>engine/config.py</code>）</h3>
       <table class="meta-table">
         <thead><tr><th>键</th><th>含义</th><th>值</th><th>说明</th></tr></thead>
         <tbody id="constants-body"></tbody>
       </table>
+      -->
+      <!-- 原标题（按需恢复）：
       <h3>公式管线（<code>engine/formulas.py</code>，按依赖顺序执行）</h3>
+      -->
+      <h3>公式管线</h3>
       <ol id="formulas-list" class="formulas"></ol>
     </section>
   </main>

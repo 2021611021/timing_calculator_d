@@ -43,27 +43,27 @@ function renderMeta(meta) {
     sel.appendChild(opt);
   }
 
-  // 数据类型列表（注册表一览）
-  const dtList = $("datatypes-list");
-  dtList.innerHTML = "";
-  for (const dt of meta.data_types) {
-    const li = document.createElement("li");
-    li.innerHTML = `<code>${dt.key}</code> — 数据量系数 <strong>${dt.data_factor}</strong>：${dt.description || ""}`;
-    dtList.appendChild(li);
-  }
+  // // 数据类型列表（注册表一览）
+  // const dtList = $("datatypes-list");
+  // dtList.innerHTML = "";
+  // for (const dt of meta.data_types) {
+  //   const li = document.createElement("li");
+  //   li.innerHTML = `<code>${dt.key}</code> — 数据量系数 <strong>${dt.data_factor}</strong>：${dt.description || ""}`;
+  //   dtList.appendChild(li);
+  // }
 
-  // 硬件常量表
-  const cBody = $("constants-body");
-  cBody.innerHTML = "";
-  for (const c of meta.constants) {
-    const tr = document.createElement("tr");
-    const tdKey = document.createElement("td");
-    tdKey.innerHTML = `<code>${c.key}</code>`;
-    tr.append(tdKey);
-    tr.insertAdjacentHTML("beforeend",
-      `<td>${c.label}</td><td class="value">${c.value}</td><td>${c.desc || ""}</td>`);
-    cBody.appendChild(tr);
-  }
+  // // 硬件常量表
+  // const cBody = $("constants-body");
+  // cBody.innerHTML = "";
+  // for (const c of meta.constants) {
+  //   const tr = document.createElement("tr");
+  //   const tdKey = document.createElement("td");
+  //   tdKey.innerHTML = `<code>${c.key}</code>`;
+  //   tr.append(tdKey);
+  //   tr.insertAdjacentHTML("beforeend",
+  //     `<td>${c.label}</td><td class="value">${c.value}</td><td>${c.desc || ""}</td>`);
+  //   cBody.appendChild(tr);
+  // }
 
   // 公式管线列表
   const fList = $("formulas-list");

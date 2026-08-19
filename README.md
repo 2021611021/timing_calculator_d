@@ -1,6 +1,6 @@
-# A5 GMM 推理耗时估算（网页版）
+# GMM 推理耗时估算（网页版）
 
-基于《A5 GMM推理耗时估算模型.md》实现的推理耗时估算网页程序。
+目前版本仅基于A5
 
 - 后端：Python 3.10 + Flask
 - 前端：原生 HTML / CSS / JavaScript
@@ -34,14 +34,10 @@ pytest -v
 
    （或启动 `python app.py` 时在 Windows 防火墙弹窗中点“允许访问”。）
 
-2. 在本机执行 `ipconfig` 查局域网 IP（例如 `10.174.106.33`），
+2. 在本机执行 `ipconfig` 查局域网 IP，
    同一局域网（同网段）的其它电脑浏览器打开：
 
-   ```
-   http://10.174.106.33:5000
-   ```
-
-3. 其它电脑可先预检端口：`Test-NetConnection 10.174.106.33 -Port 5000`，`TcpTestSucceeded : True` 即通。
+3. 其它电脑可先预检端口。
 
 **回退为仅本机访问**：把 `app.py` 中 `LAN_ACCESS = True` 改为 `False`，重启服务；
 如已加防火墙规则，再执行 `netsh advfirewall firewall delete rule name="A5 GMM"`。
@@ -49,13 +45,9 @@ pytest -v
 
 > 注意：`0.0.0.0` 绑定意味着整个网段都可访问；同网段也可能互访不通，属网络策略问题。
 
-## GitCode Pages 部署（公网访问）
+## GitHub Pages 部署（公网访问）
 
-GitCode Pages 只托管**静态文件**，无法运行 Flask 后端。项目已内置纯前端 JS 引擎（`static/engine.js`）：页面会自动探测后端——有 Flask 后端时走 `/api` 接口，没有后端（如 Pages）时在浏览器本地计算，两种模式界面与结果完全一致（由 `tests/test_js_engine.py` 对比守护）。
-
-1. 推送代码（必须包含 `static/engine.js`）：`git add . && git commit -m "..." && git push`
-2. 浏览器打开仓库页 → **设置/服务 → Pages** → 选择分支 `main` + 目录 `/`（根目录）→ 保存
-3. 等待构建完成，访问设置页显示的地址（一般形如 `https://<用户名>.gitcode.io/<仓库名>/`）
+GitHub Pages 只托管**静态文件**，无法运行 Flask 后端。项目已内置纯前端 JS 引擎（`static/engine.js`）：页面会自动探测后端——有 Flask 后端时走 `/api` 接口，没有后端（如 Pages）时在浏览器本地计算，两种模式界面与结果完全一致。
 
 注意：
 - 静态版计算完全在浏览器本地执行，无后端 API（`/api/meta`、`/api/estimate` 在 Pages 上不存在，前端自动回退，用户无感知）。
