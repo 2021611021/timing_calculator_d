@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GMM 推理耗时估算</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <header>
+    <h1>GMM 推理耗时估算</h1>
+    <p class="subtitle">HBM / L2 搬运量、搬运耗时、MAC 耗时、瓶颈判断估算</p>
+  </header>
+
+  <main>
+    <!-- 输入区 -->
+    <section class="card">
+      <h2>输入参数</h2>
+      <form id="calc-form" novalidate>
+        <div class="grid">
+          <label>分组数量 group_num
+            <input type="number" id="group_num" value="1" min="1" step="1" required>
+          </label>
+          <label>batch（矩阵乘 M）
+            <input type="number" id="batch" value="128" min="1" step="1" required>
+          </label>
+          <label>k（矩阵乘 K）
+            <input type="number" id="k" value="1024" min="1" step="1" required>
+          </label>
+          <label>n（矩阵乘 N）
+            <input type="number" id="n" value="1024" min="1" step="1" required>
+          </label>
+          <label>数据类型 data_type
+            <select id="data_type"></select>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="calc-btn">计算</button>
+          <button type="button" id="fill-example" class="ghost">填充示例</button>
+        </div>
+        <p id="form-error" class="error" hidden></p>
+      </form>
+    </section>
+
+    <!-- 结果区 -->
+    <section class="card" id="result-card" hidden>
+      <h2>估算结果</h2>
+      <p id="summary-line" class="summary"></p>
+      <div class="result-head">
+        <div class="final-time">
+          <div class="final-label">最终理论耗时</div>
+          <div class="final-value" id="final-time">—</div>
+          <div class="final-unit">µs</div>
+        </div>
+        <div class="bottleneck" id="bottleneck">—</div>
+      </div>
+      <table id="steps-table">
+        <thead>
+          <tr><th>步骤</th><th>公式</th><th>数值</th><th>单位</th></tr>
+        </thead>
+        <tbody id="steps-body"></tbody>
+      </table>
+    </section>
+
+    <!-- 注册表展示区：由 GET /api/meta 动态渲染，直观体现可扩展性 -->
+    <section class="card" id="meta-card" hidden>
+      <h2>注册表一览（后端可用时来自 <code>GET /api/meta</code>，否则来自本地引擎 <code>static/engine.js</code>）</h2>
+      <h3>数据类型 data_type</h3>
+      <ul id="datatypes-list" class="datatypes"></ul>
+      <h3>硬件常量（<code>engine/config.py</code>）</h3>
+      <table class="meta-table">
+        <thead><tr><th>键</th><th>含义</th><th>值</th><th>说明</th></tr></thead>
+        <tbody id="constants-body"></tbody>
+      </table>
+      <h3>公式管线（<code>engine/formulas.py</code>，按依赖顺序执行）</h3>
+      <ol id="formulas-list" class="formulas"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p> </p>
+  </footer>
+
+  <script src="static/engine.js"></script>
+  <script src="static/app.js"></script>
+</body>
+</html>

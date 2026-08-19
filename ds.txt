@@ -1,0 +1,5 @@
+npx @deepseek-ai/dsh web
+
+git add .
+git commit -m "局域网内可以用"
+git push

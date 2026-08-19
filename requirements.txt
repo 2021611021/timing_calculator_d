@@ -1,0 +1,4 @@
+flask>=2.0
+pytest>=7.0
+
+netsh advfirewall firewall add rule name="A5 GMM" dir=in action=allow protocol=TCP localport=5000
