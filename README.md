@@ -47,7 +47,7 @@ pytest -v
 如已加防火墙规则，再执行 `netsh advfirewall firewall delete rule name="A5 GMM"`。
 （或直接 `git restore app.py` 还原已提交版本。）
 
-> 注意：`0.0.0.0` 绑定意味着整个网段都可访问；公司网络若开启了客户端隔离，同网段也可能互访不通，属网络策略问题。
+> 注意：`0.0.0.0` 绑定意味着整个网段都可访问；同网段也可能互访不通，属网络策略问题。
 
 ## GitCode Pages 部署（公网访问）
 
@@ -60,7 +60,6 @@ GitCode Pages 只托管**静态文件**，无法运行 Flask 后端。项目已�
 注意：
 - 静态版计算完全在浏览器本地执行，无后端 API（`/api/meta`、`/api/estimate` 在 Pages 上不存在，前端自动回退，用户无感知）。
 - **扩展同步规范**：新增/修改公式或数据类型时，必须**同步修改** `engine/`（Python）与 `static/engine.js`（JS）两处，`tests/test_js_engine.py` 会自动对比校验两套引擎输出一致。
-- 公网地址在公司内网可能无法访问（网络策略），可用手机流量验证。
 
 ## 目录结构
 
